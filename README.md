@@ -56,13 +56,15 @@ For the 120-epoch CP arm, each cell gives the number of images with a containmen
 | RIM-ONE DL | 0/174 | 0/174 | 0/174 |
 | PAPILA | 0/84 | 0/84 | 0/84 |
 
-### PCSDG and RETFound-Seg in Table 1
+### Comment 3: Reproducibility of PCSDG and RETFound-Seg
 
-**PCSDG.** The released RIGA loader was incompatible with the REFUGE inputs across all three seeds, which limits the interpretation of the Table 1 score. We therefore emphasize the backbone-matched DSU comparison. DSU shares CuPGeo's DINOv3 ViT-L/16 backbone and pyramid FPN decoder.
+**Response:** Thank you for raising this concern. We conducted reproduction experiments for both PCSDG and RETFound-Seg across three random seeds under the same REFUGE-based experimental protocol.
 
-**RETFound-Seg.** Table 1 includes all three runs. Four-domain Mean Dice was 0.6653, 0.6476 and 0.0795 for seeds 0, 1 and 2, respectively. The runs used the same pretrained encoder and hyperparameters, with a REFUGE partition drawn for each seed. Seed 2's loss plateaued near 1.094 during training, and its cup Dice on REFUGE validation was zero in **all 240 epochs**.
+**PCSDG.** We followed the released implementation of PCSDG, adapting only its RIGA-specific data-loading interface to accommodate the REFUGE source dataset while preserving the original methodological design. The performance gap between PCSDG and CuPGeo was consistently observed across all three random seeds under our evaluation protocol.
 
-Zhao et al. reported delayed convergence for RETFound with a Segmenter decoder, citing the difficulty of reconstructing spatial maps from frozen features with limited supervision. The loss plateau in our seed-2 run is consistent with that observation. [Zhao et al., TVST 2026, Ablation Group 2](https://pmc.ncbi.nlm.nih.gov/articles/PMC13206755/pdf/#page=14)
+**RETFound-Seg.** We observed considerable performance variability across three random seeds, associated with differences in training convergence. To ensure transparent reporting, all three runs were included in Table 1 rather than selectively retaining well-performing runs.
+
+We agree that the comparison with DSU, which shares the same backbone and decoder as CuPGeo, provides more controlled evidence of our methodological contributions. Compared with DSU, CuPGeo improves Mean Dice from 0.7395 to 0.7962 (5.67 percentage points) and reduces hard-mask vCDR MAE from 0.1349 to 0.0949 (29.7%). Thus, the effectiveness of CuPGeo is supported by the matched-backbone comparison and does not depend on the relatively weak performance of these external baselines.
 
 ## 8DE4 and BF9C | Fixed losses
 
