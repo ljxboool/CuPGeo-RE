@@ -36,9 +36,9 @@ All four coefficients follow the same 12-epoch linear ramp, $r(e)=\min(e/12,1)$,
 
 **Response:** Thank you for raising this concern. We conducted reproduction experiments for both PCSDG and RETFound-Seg across three random seeds under the same REFUGE-based experimental protocol.
 
-**PCSDG.** We followed the released implementation of PCSDG, adapting only the data-loading interface to accommodate the REFUGE source dataset while retaining its original methodological design. The performance gap between PCSDG and CuPGeo was consistently observed across all three random seeds under our evaluation protocol.
+We followed the released implementation of PCSDG, adapting only the data-loading interface to accommodate the REFUGE source dataset while retaining its original methodological design. The performance gap between PCSDG and CuPGeo was consistently observed across all three random seeds under our evaluation protocol.
 
-**RETFound-Seg.** The Mean Dice scores across three seeds were 0.6653, 0.6476, and 0.0795, respectively. Further examination revealed that the low-performing run exhibited a training loss plateau and zero source-validation OC Dice throughout 240 epochs. All three runs were included in Table 1 without selective exclusion.
+The Mean Dice scores across three seeds were 0.6653, 0.6476, and 0.0795, respectively. Further examination revealed that the low-performing run exhibited a training loss plateau and zero source-validation OC Dice throughout 240 epochs. All three runs were included in Table 1 without selective exclusion.
 
 We agree that the comparison with DSU, which shares the same backbone and decoder as CuPGeo, provides more controlled evidence of our methodological contributions. Compared with DSU, CuPGeo improves Mean Dice from 0.7395 to 0.7962 (5.67 percentage points) and reduces hard-mask vCDR MAE from 0.1349 to 0.0949 (29.7%). Thus, the effectiveness of CuPGeo is supported by the matched-backbone comparison and does not depend on the relatively weak performance of these external baselines.
 
