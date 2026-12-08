@@ -2,7 +2,7 @@
 
 We sincerely thank the Area Chair and all reviewers for their valuable feedback and careful consideration of our work. Below, we provide detailed responses to their comments, together with additional experimental results and methodological clarifications.
 
-## Reviewer 1: 8DE4
+## Reviewer 8DE4
 
 ### Comment 1: Independent contribution of CP
 
@@ -42,7 +42,7 @@ The Mean Dice scores across three seeds were 0.6653, 0.6476, and 0.0795, respect
 
 We agree that the comparison with DSU, which shares the same backbone and decoder as CuPGeo, provides more controlled evidence of our methodological contributions. Compared with DSU, CuPGeo improves Mean Dice from 0.7395 to 0.7962 (5.67 percentage points) and reduces hard-mask vCDR MAE from 0.1349 to 0.0949 (29.7%). Thus, the effectiveness of CuPGeo is supported by the matched-backbone comparison and does not depend on the relatively weak performance of these external baselines.
 
-## Reviewer 2: BF9C
+## Reviewer BF9C
 
 ### Comment 1: Methodological novelty
 
@@ -66,7 +66,7 @@ Per-domain hard-mask vCDR MAE from Table 2 (mean ± sample SD over seeds 0–2).
 
 ### Comment 2: Definition and implementation of auxiliary losses
 
-**Response:** Equation (4) includes mask equivariance, field supervision, field equivariance, and field–mask consistency, weighted 0.50, 0.15, 0.20, and 0.10, respectively. All Table 2 variants share these terms and their 12-epoch linear ramp. [Definitions and implementation details in Reviewer 1, Comment 2](#comment-2-definition-of-fixed-auxiliary-losses)
+**Response:** Equation (4) includes mask equivariance, field supervision, field equivariance, and field–mask consistency, weighted 0.50, 0.15, 0.20, and 0.10, respectively. All Table 2 variants share these terms and their 12-epoch linear ramp. [Definitions and implementation details in Reviewer 8DE4, Comment 2](#comment-2-definition-of-fixed-auxiliary-losses)
 
 ### Comment 3: Reliability of evaluation on small target domains
 
